@@ -67,6 +67,9 @@ with lib;
         [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
       '';
       zsh.promptInit = ""; # otherwise it'll override the grml prompt
+      # Default is 2000: any shell not loading ~/.zshrc.local would truncate
+      # the history file to that size when saving
+      zsh.histSize = 1000000;
       gnupg.agent.enable = true;
       # fzf key bindings (ctrl-r, ctrl-t, alt-c) and ** completion
       fzf.keybindings = true;
