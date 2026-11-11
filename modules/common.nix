@@ -53,12 +53,19 @@ with lib;
     programs = {
       # Enable system wide zsh and ssh agent
       zsh.enable = true;
+      # grml sources ~/.zshrc.local (from the dotfiles repo) and the user's
+      # prompt config lives in ~/.p10k.zsh (also from the dotfiles repo).
+      # On non-NixOS hosts the dotfiles' zshrc.local loads both itself.
       zsh.interactiveShellInit = ''
         source ${pkgs.grml-zsh-config}/etc/zsh/zshrc
         source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+        [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
       '';
       zsh.promptInit = ""; # otherwise it'll override the grml prompt
       gnupg.agent.enable = true;
+      # fzf key bindings (ctrl-r, ctrl-t, alt-c) and ** completion
+      fzf.keybindings = true;
+      fzf.fuzzyCompletion = true;
 
       bash = {
         completion.enable = true;

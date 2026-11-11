@@ -6,13 +6,11 @@
 }:
 let
   my_tmux_config = builtins.readFile (builtins.toPath "${my_dotfiles}/tmux.conf");
-  my_zsh_config = builtins.readFile (builtins.toPath "${my_dotfiles}/zshrc.local");
   my_zellij_config = builtins.readFile (builtins.toPath "${my_dotfiles}/config/zellij/config.kdl");
 in
 {
   home.stateVersion = "26.05";
   home.packages = with pkgs; [
-    zsh-powerlevel10k
     meslo-lgs-nf
   ];
 
@@ -141,24 +139,22 @@ in
     };
     tmux.enable = true;
     tmux.extraConfig = my_tmux_config;
-    zsh.enable = true;
-    zsh.dotDir = "${config.xdg.configHome}/zsh";
-    zsh.initContent = (builtins.readFile ./zshrc) + my_zsh_config;
+    # Zsh is NOT managed by home-manager: it is configured system-wide in
+    # modules/common.nix (grml + powerlevel10k) and personalised through the
+    # dotfiles repo symlinks (~/.zshrc.local, ~/.p10k.zsh) installed by
+    # its apply.sh script, so the same setup works on Ubuntu and NixOS.
     git = {
       enable = true;
       settings.user.name = "Michael Mercier";
     };
     # Modern teminal tools
     fzf.enable = true;
-    fzf.enableZshIntegration = true;
     zellij.enable = true;
     lf.enable = true;
     eza.enable = true;
     lazygit.enable = true;
     ripgrep.enable = true;
   };
-  # Zsh extra config
-  home.file.".p10k.zsh".text = builtins.readFile ./p10k.zsh;
   # Zellij config
   home.file.".config/zellij/config.kdl".text = my_zellij_config;
 

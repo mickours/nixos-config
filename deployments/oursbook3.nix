@@ -116,7 +116,7 @@
     android-tools
     lm_sensors
     jetbrains.webstorm
-    vscode-fhs
+    # vscode-fhs # build fails with nixpkgs ac588ef (2026-11-08)
     go
     nh
     helix
