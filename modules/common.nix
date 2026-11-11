@@ -37,6 +37,11 @@ with lib;
     environment.shellAliases = {
       "vim" = "hx";
       "v" = "hx";
+      # Drop the NixOS default ls aliases: they are defined after grml has
+      # loaded ~/.zshrc.local and would override the eza aliases from dotfiles
+      "l" = null;
+      "ll" = null;
+      "ls" = null;
     };
 
     # Keyboard and locale support
