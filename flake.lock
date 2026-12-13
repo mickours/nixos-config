@@ -300,11 +300,11 @@
     "my_dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1794391821,
-        "narHash": "sha256-/NYG3H5mglrHnnA/V1zytsmZGMYIvxw9rX9b4e08aKk=",
+        "lastModified": 1797158260,
+        "narHash": "sha256-tBuH0mlnI8SM7iY09/rY2XGcfhyVW6tc0id1lOyE088=",
         "owner": "mickours",
         "repo": "dotfiles",
-        "rev": "8eff258b4b0485e33c3daab88d00ef0e01759206",
+        "rev": "9bc5fb56667f1a3dde3474cb0fe07ed43928fd7e",
         "type": "github"
       },
       "original": {
